@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawat-e-Walima | AVEZ &amp; SADAF</title>
+    <meta name="description" content="Animated Dawat-e-Walima invitation for AVEZ and SADAF on Monday, 28th December 2026 (18 Rajjab 1448 Hijri) at Najam Baug Trust, Mumbai.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Arabic Calligraphy + Clear Non-Cursive Block Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        plumDark: '#2E142B',
+                        plumDeep: '#3E1F3A',
+                        plumRich: '#5B2E56',
+                        lavenderLight: '#F6EBFA',
+                        lavenderSoft: '#E6D2F5',
+                        blushPink: '#FCE7F1',
+                        blushRose: '#E8B4CE',
+                        pearlIvory: '#FFFBFD',
+                        roseGold: '#B76E79',
+                        roseGoldBright: '#E5B2BE'
+                    },
+                    fontFamily: {
+                        arabic: ['Amiri', 'serif'],
+                        block: ['Montserrat', 'Poppins', 'sans-serif'],
+                        sans: ['Poppins', 'Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            background: linear-gradient(145deg, #F6EBFA 0%, #FCE7F1 52%, #EAD7F7 100%);
+            color: #3E1F3A;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Islamic Geometric Lattice Pattern */
+        .islamic-pattern {
+            background-image:
+                radial-gradient(rgba(183, 110, 121, 0.16) 1.25px, transparent 1.25px),
+                radial-gradient(rgba(91, 46, 86, 0.10) 1.25px, transparent 1.25px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Gentle Rose-Gold Shimmer on Key Headings */
+        .rosegold-gradient-text {
+            background: linear-gradient(120deg, #7A3747 0%, #C77D8B 35%, #E5B2BE 55%, #8D4958 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmerFlow 6s linear infinite;
+        }
+
+        @keyframes shimmerFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Hanging Lantern Sway Animation */
+        @keyframes lanternSway {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        .lantern-sway {
+            transform-origin: top center;
+            animation: lanternSway 4.8s ease-in-out infinite;
+        }
+
+        .lantern-sway-delayed {
+            transform-origin: top center;
+            animation: lanternSway 5.6s ease-in-out 1.2s infinite;
+        }
+
+        /* Video-Style Scene Entrance Animations */
+        @keyframes scenePopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.97) translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .scene-animate {
+            animation: scenePopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Active Scene Highlight in Video Mode */
+        .scene-card {
+            transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+
+        .scene-active {
+            transform: scale(1.01);
+            box-shadow: 0 24px 55px -15px rgba(91, 46, 86, 0.28), 0 0 0 2px rgba(183, 110, 121, 0.55);
+        }
+
+        /* Cover Curtain Exit */
+        #videoCover.hidden-cover {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #videoCover {
+            transition: opacity 0.75s ease, transform 0.85s ease, visibility 0.75s ease;
+        }
+    </style>
+</head>
+<body class="islamic-pattern min-h-screen pb-28">
+
+    <!-- Floating Ambient Particles Canvas -->
+    <canvas id="sparklesCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Toast Notification Banner (No alert() used anywhere) -->
+    <div id="toastBanner" role="status" aria-live="polite"
+        class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-plumDark text-pearlIvory text-xs sm:text-sm font-semibold tracking-wide shadow-2xl border border-roseGoldBright opacity-0 pointer-events-none transition-opacity duration-300">
+        Message
+    </div>
+
+    <!-- =====================================================================
+         OPENING VIDEO SPLASH SCREEN
+    ====================================================================== -->
+    <div id="videoCover" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-plumDark via-plumRich to-[#7A3E58] px-4 py-6">
+        <!-- Decorative Top Islamic Arch & Hanging Lanterns -->
+        <div class="absolute top-0 inset-x-0 flex justify-between items-start px-6 sm:px-16 pointer-events-none">
+            <!-- Left Lantern -->
+            <div class="lantern-sway flex flex-col items-center">
+                <div class="w-[2px] h-12 sm:h-20 bg-roseGoldBright/70"></div>
+                <svg class="w-10 h-16 sm:w-14 sm:h-20 text-roseGoldBright" viewBox="0 0 64 96" fill="none">
+                    <circle cx="32" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                    <path d="M22 16 H42 L48 28 H16 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+                    <rect x="18" y="28" width="28" height="44" rx="10" fill="#FCE7F1" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/>
+                    <path d="M32 32 V68" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M16 72 H48 L36 86 H28 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <!-- Right Lantern -->
+            <div class="lantern-sway-delayed flex flex-col items-center">
+                <div class="w-[2px] h-10 sm:h-16 bg-roseGoldBright/70"></div>
+                <svg class="w-10 h-16 sm:w-14 sm:h-20 text-roseGoldBright" viewBox="0 0 64 96" fill="none">
+                    <circle cx="32" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                    <path d="M22 16 H42 L48 28 H16 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+                    <rect x="18" y="28" width="28" height="44" rx="10" fill="#FCE7F1" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/>
+                    <path d="M32 32 V68" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M16 72 H48 L36 86 H28 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-xl rounded-3xl bg-pearlIvory/95 backdrop-blur-md border-2 border-roseGoldBright/80 p-6 sm:p-10 text-center shadow-2xl">
+            <p class="font-arabic text-3xl sm:text-4xl text-plumDeep mb-1" dir="rtl">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+            <p class="font-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-roseGold mb-5">
+                BISMILLAH AL-RAHMAN AL-RAHIM
+            </p>
+
+            <p class="font-block text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-plumRich mb-2">
+                DAWAT-E-WALIMA VIDEO INVITATION
+            </p>
+
+            <!-- Clear Non-Cursive Block Names -->
+            <h1 class="font-block text-3xl sm:text-5xl font-black uppercase tracking-wider text-plumDeep leading-tight my-2">
+                AVEZ &amp; SADAF
+            </h1>
+
+            <p class="font-block text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-plumRich/90 mt-2 mb-6">
+                MONDAY, 28 DECEMBER 2026 &bull; 18 RAJJAB 1448 HIJRI
+            </p>
+
+            <button id="startVideoBtn" type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-plumRich via-roseGold to-plumRich text-pearlIvory font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer">
+                <span>&#9654; PLAY VIDEO INVITATION</span>
+            </button>
+
+            <p class="font-block text-[11px] font-medium text-plumRich/75 mt-4">
+                Includes gentle chime sound &bull; Clear block letters for easy reading
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN ANIMATED VIDEO-STYLE INVITATION CONTAINER
+    ====================================================================== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-3 sm:px-6 pt-5 sm:pt-8 space-y-6">
+
+        <!-- Top Video Status & Quick Action Bar -->
+        <header class="rounded-3xl bg-pearlIvory/95 border border-roseGold/45 p-4 sm:p-6 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+                <div>
+                    <p class="font-arabic text-2xl sm:text-3xl text-plumDeep" dir="rtl">
+                        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                    </p>
+                    <p class="font-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-roseGold">
+                        BISMILLAH AL-RAHMAN AL-RAHIM &bull; DAWAT-E-WALIMA
+                    </p>
+                </div>
+                <div class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-lavenderSoft text-plumDeep font-block text-xs font-bold uppercase tracking-wider">
+                    <span id="sceneCounterText">SCENE 1 / 6</span>
+                </div>
+            </div>
+
+            <!-- Video Timeline Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-lavenderSoft overflow-hidden border border-roseGold/30">
+                <div id="videoProgressBar" class="h-full w-0 bg-gradient-to-r from-plumRich via-roseGold to-roseGoldBright transition-all duration-300"></div>
+            </div>
+            <div class="flex justify-between items-center mt-2 text-[11px] sm:text-xs font-block font-semibold text-plumRich/80">
+                <span id="currentSceneLabel">SCENE 1: BISMILLAH &amp; WALIMA BLESSING</span>
+                <span id="playbackStatusBadge" class="uppercase tracking-wider text-roseGold font-bold">AUTO-PLAYING</span>
+            </div>
+        </header>
+
+        <!-- -----------------------------------------------------------------
+             SCENE 1: ISLAMIC SCRIPTURE & WALIMA ANNOUNCEMENT
+        ------------------------------------------------------------------ -->
+        <section id="scene-1" data-scene-index="0" data-scene-title="SCENE 1: BISMILLAH &amp; WALIMA BLESSING"
+            class="scene-card scene-animate scene-active rounded-3xl bg-gradient-to-br from-plumDark via-plumDeep to-plumRich text-pearlIvory p-6 sm:p-10 border-2 border-roseGoldBright/60 shadow-xl relative overflow-hidden">
+
+            <!-- Decorative Arch Frame -->
+            <div class="flex justify-center mb-4">
+                <svg class="w-48 sm:w-64 h-12 text-roseGoldBright" viewBox="0 0 260 52" fill="none">
+                    <path d="M10 48 V26 C10 12, 65 4, 130 4 C195 4, 250 12, 250 26 V48" stroke="currentColor" stroke-width="2"/>
+                    <path d="M26 48 V28 C26 17, 72 10, 130 10 C188 10, 234 17, 234 28 V48" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+                    <circle cx="130" cy="4" r="3.5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <div class="text-center space-y-4">
+                <p class="font-arabic text-3xl sm:text-5xl text-roseGoldBright leading-relaxed" dir="rtl">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p>
+                <p class="font-block text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-blushPink">
+                    BISMILLAH AL-RAHMAN AL-RAHIM
+                </p>
+
+                <!-- Traditional Nikah / Walima Quranic Blessing (Surah Ar-Rum 30:21) -->
+                <div class="max-w-2xl mx-auto rounded-2xl bg-pearlIvory/10 border border-roseGoldBright/35 p-4 sm:p-6 my-4">
+                    <p class="font-arabic text-2xl sm:text-3xl text-pearlIvory leading-loose mb-2" dir="rtl">
+                        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                    </p>
+                    <p class="font-block text-xs sm:text-sm font-medium text-blushPink leading-relaxed">
+                        &ldquo;AND AMONG HIS SIGNS IS THAT HE CREATED FOR YOU MATES FROM YOURSELVES THAT YOU MAY FIND TRANQUILLITY IN THEM; AND HE PLACED BETWEEN YOU AFFECTION AND MERCY.&rdquo; (QURAN 30:21)
+                    </p>
+                </div>
+
+                <p class="font-block text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-roseGoldBright">
+                    WITH JOYFUL HEARTS &amp; GRATITUDE TO ALMIGHTY ALLAH
+                </p>
+                <h2 class="font-block text-3xl sm:text-5xl font-black uppercase tracking-wider text-pearlIvory">
+                    DAWAT-E-WALIMA
+                </h2>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             SCENE 2: GROOM & BRIDE IN CLEAR, EASY-TO-READ BLOCK LETTERS
+        ------------------------------------------------------------------ -->
+        <section id="scene-2" data-scene-index="1" data-scene-title="SCENE 2: GROOM AVEZ &amp; BRIDE SADAF"
+            class="scene-card scene-animate rounded-3xl bg-pearlIvory/95 p-6 sm:p-10 border-2 border-roseGold/45 shadow-xl">
+
+            <div class="text-center mb-6">
+                <span class="inline-block px-4 py-1 rounded-full bg-lavenderSoft text-plumDeep font-block text-xs font-extrabold uppercase tracking-[0.2em] mb-2">
+                    NIKAH &amp; WALIMA CELEBRATION
+                </span>
+                <h2 class="font-block text-2xl sm:text-4xl font-black uppercase tracking-wide rosegold-gradient-text">
+                    GROOM &amp; BRIDE
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                <!-- Groom Card -->
+                <div class="rounded-2xl bg-gradient-to-b from-lavenderLight to-blushPink/70 border-2 border-roseGold/40 p-6 sm:p-8 text-center flex flex-col justify-center">
+                    <p class="font-block text-xs font-extrabold uppercase tracking-[0.22em] text-roseGold mb-2">
+                        GROOM
+                    </p>
+                    <h3 class="font-block text-4xl sm:text-6xl font-black uppercase tracking-wider text-plumDeep leading-none my-2">
+                        AVEZ
+                    </h3>
+                    <div class="w-16 h-1 bg-roseGold mx-auto my-3 rounded-full"></div>
+                    <p class="font-block text-xs sm:text-sm font-bold uppercase tracking-wider text-plumRich">
+                        SON OF
+                    </p>
+                    <p class="font-block text-lg sm:text-2xl font-extrabold uppercase tracking-wide text-plumDeep mt-1">
+                        WASIM AHMED SHAIKH
+                    </p>
+                </div>
+
+                <!-- Bride Card -->
+                <div class="rounded-2xl bg-gradient-to-b from-blushPink/80 to-lavenderLight border-2 border-roseGold/40 p-6 sm:p-8 text-center flex flex-col justify-center">
+                    <p class="font-block text-xs font-extrabold uppercase tracking-[0.22em] text-roseGold mb-2">
+                        BRIDE
+                    </p>
+                    <h3 class="font-block text-4xl sm:text-6xl font-black uppercase tracking-wider text-plumDeep leading-none my-2">
+                        SADAF
+                    </h3>
+                    <div class="w-16 h-1 bg-roseGold mx-auto my-3 rounded-full"></div>
+                    <p class="font-block text-xs sm:text-sm font-bold uppercase tracking-wider text-plumRich">
+                        DAUGHTER OF
+                    </p>
+                    <p class="font-block text-lg sm:text-2xl font-extrabold uppercase tracking-wide text-plumDeep mt-1">
+                        RAEES AHMED KHAN
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             SCENE 3: DATE, HIJRI DATE, TIMING & LIVE COUNTDOWN
+        ------------------------------------------------------------------ -->
+        <section id="scene-3" data-scene-index="2" data-scene-title="SCENE 3: DATE, TIMING &amp; COUNTDOWN"
+            class="scene-card scene-animate rounded-3xl bg-gradient-to-br from-lavenderLight via-pearlIvory to-blushPink p-6 sm:p-10 border-2 border-roseGold/45 shadow-xl text-center">
+
+            <p class="font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.24em] text-roseGold mb-2">
+                INSHALLAH ON
+            </p>
+            <h2 class="font-block text-2xl sm:text-5xl font-black uppercase tracking-wide text-plumDeep leading-tight">
+                MONDAY, 28TH DECEMBER 2026
+            </h2>
+
+            <div class="inline-block mt-3 px-6 py-2 rounded-full bg-plumDeep text-pearlIvory font-block text-sm sm:text-lg font-extrabold uppercase tracking-[0.14em] shadow-md">
+                18 RAJJAB 1448 HIJRI
+            </div>
+
+            <!-- Timing Details -->
+            <div class="max-w-xl mx-auto mt-6 rounded-2xl bg-pearlIvory/90 border border-roseGold/40 p-5 space-y-2">
+                <p class="font-block text-base sm:text-xl font-extrabold uppercase tracking-wide text-plumDeep">
+                    AFTER NAMAZ-E-MAGHRIB FOLLOWED BY DINNER
+                </p>
+                <p class="font-block text-sm sm:text-lg font-extrabold uppercase tracking-[0.16em] text-roseGold">
+                    BETWEEN 7 PM TO 10 PM
+                </p>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="mt-7">
+                <p class="font-block text-xs font-bold uppercase tracking-[0.2em] text-plumRich mb-3">
+                    COUNTDOWN TO DAWAT-E-WALIMA
+                </p>
+                <div id="countdownBoxes" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+                    <div class="rounded-2xl bg-pearlIvory border-2 border-roseGold/45 p-3 sm:p-4 shadow-sm">
+                        <span id="daysVal" class="block font-block text-2xl sm:text-4xl font-black text-plumDeep">00</span>
+                        <span class="font-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-roseGold">DAYS</span>
+                    </div>
+                    <div class="rounded-2xl bg-pearlIvory border-2 border-roseGold/45 p-3 sm:p-4 shadow-sm">
+                        <span id="hoursVal" class="block font-block text-2xl sm:text-4xl font-black text-plumDeep">00</span>
+                        <span class="font-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-roseGold">HOURS</span>
+                    </div>
+                    <div class="rounded-2xl bg-pearlIvory border-2 border-roseGold/45 p-3 sm:p-4 shadow-sm">
+                        <span id="minsVal" class="block font-block text-2xl sm:text-4xl font-black text-plumDeep">00</span>
+                        <span class="font-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-roseGold">MINS</span>
+                    </div>
+                    <div class="rounded-2xl bg-pearlIvory border-2 border-roseGold/45 p-3 sm:p-4 shadow-sm">
+                        <span id="secsVal" class="block font-block text-2xl sm:text-4xl font-black text-plumDeep">00</span>
+                        <span class="font-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-roseGold">SECS</span>
+                    </div>
+                </div>
+                <p id="countdownDoneMsg" class="hidden font-block text-base sm:text-xl font-extrabold uppercase text-plumDeep mt-3">
+                    ALHAMDULILLAH! TODAY IS THE DAWAT-E-WALIMA!
+                </p>
+            </div>
+
+            <!-- Add to Calendar (.ics) Button -->
+            <div class="mt-7">
+                <button id="downloadCalendarBtn" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-plumDeep hover:bg-plumRich text-pearlIvory font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] shadow-md transition-all duration-200 cursor-pointer">
+                    <span>&#128197; ADD TO CALENDAR (.ICS)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             SCENE 4: VENUE DETAILS & GOOGLE MAPS
+        ------------------------------------------------------------------ -->
+        <section id="scene-4" data-scene-index="3" data-scene-title="SCENE 4: VENUE &amp; GOOGLE MAPS"
+            class="scene-card scene-animate rounded-3xl bg-pearlIvory/95 p-6 sm:p-10 border-2 border-roseGold/45 shadow-xl text-center">
+
+            <p class="font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.24em] text-roseGold mb-2">
+                VENUE
+            </p>
+            <h2 class="font-block text-3xl sm:text-5xl font-black uppercase tracking-wide text-plumDeep mb-4">
+                NAJAM BAUG TRUST
+            </h2>
+
+            <div class="max-w-xl mx-auto rounded-2xl bg-gradient-to-r from-lavenderLight via-blushPink/75 to-lavenderLight border border-roseGold/40 p-5 sm:p-6">
+                <p class="font-block text-sm sm:text-lg font-extrabold uppercase tracking-wide text-plumDeep leading-relaxed">
+                    GROUND AND FIRST FLOOR<br>
+                    30/32 SAMANTHBHAI NANJI MARG<br>
+                    MUMBAI 400009
+                </p>
+            </div>
+
+            <div class="mt-6">
+                <a href="https://www.google.com/maps/search/?api=1&query=Najam+Baug+Trust,+30%2F32+Samanthbhai+Nanji+Marg,+Mumbai+400009"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-plumRich via-roseGold to-plumRich text-pearlIvory font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] shadow-lg hover:scale-[1.02] transition-all duration-200">
+                    <span>&#128205; OPEN IN GOOGLE MAPS</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             SCENE 5: NO GIFTS REQUEST NOTE
+        ------------------------------------------------------------------ -->
+        <section id="scene-5" data-scene-index="4" data-scene-title="SCENE 5: NO GIFTS REQUEST"
+            class="scene-card scene-animate rounded-3xl bg-gradient-to-br from-blushPink via-lavenderLight to-blushPink p-6 sm:p-10 border-2 border-roseGold/50 shadow-xl text-center">
+
+            <p class="font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.24em] text-roseGold mb-3">
+                A HUMBLE REQUEST
+            </p>
+            <p class="font-block text-xl sm:text-3xl font-extrabold uppercase tracking-wide text-plumDeep max-w-2xl mx-auto leading-snug">
+                AS WE APPRECIATE YOUR LOVE, PRESENCE AND PRAYER ABOVE ALL, WE REQUEST <span class="text-roseGold font-black underline decoration-2 underline-offset-4">NO GIFTS PLEASE</span>.
+            </p>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             SCENE 6: WELCOME, COMPLIMENTS & SHARE ACTIONS
+        ------------------------------------------------------------------ -->
+        <section id="scene-6" data-scene-index="5" data-scene-title="SCENE 6: WELCOME &amp; COMPLIMENTS"
+            class="scene-card scene-animate rounded-3xl bg-gradient-to-br from-plumDark via-plumDeep to-plumRich text-pearlIvory p-6 sm:p-10 border-2 border-roseGoldBright/60 shadow-xl text-center">
+
+            <p class="font-arabic text-2xl sm:text-4xl text-roseGoldBright mb-3" dir="rtl">
+                بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+            </p>
+
+            <h2 class="font-block text-2xl sm:text-4xl font-black uppercase tracking-wider text-pearlIvory mb-4">
+                AWAITING TO WELCOME YOU
+            </h2>
+
+            <div class="w-24 h-1 bg-roseGoldBright mx-auto my-4 rounded-full"></div>
+
+            <p class="font-block text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-roseGoldBright mb-1">
+                WITH BEST COMPLIMENTS FROM
+            </p>
+            <p class="font-block text-lg sm:text-2xl font-extrabold uppercase tracking-wide text-blushPink">
+                SHAIKHS FAMILY, RELATIVES AND FRIENDS
+            </p>
+
+            <!-- Share Buttons -->
+            <div class="mt-8 pt-6 border-t border-roseGoldBright/25 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="whatsappShareBtn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-roseGold hover:bg-roseGoldBright text-plumDark font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] shadow-md transition-all duration-200 cursor-pointer">
+                    <span>SHARE ON WHATSAPP</span>
+                </button>
+
+                <button id="copyInviteLinkBtn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-pearlIvory hover:bg-blushPink text-plumDeep font-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] shadow-md transition-all duration-200 cursor-pointer">
+                    <span>COPY INVITATION LINK</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         BOTTOM VIDEO PRESENTATION CONTROL BAR (PLAY / PAUSE / REPLAY / SOUND)
+    ====================================================================== -->
+    <div class="fixed bottom-3 inset-x-0 z-40 px-3">
+        <div class="max-w-xl mx-auto rounded-full bg-plumDark/95 backdrop-blur-md border border-roseGoldBright/60 px-3 py-2 shadow-2xl flex items-center justify-between gap-2 text-pearlIvory">
+            <button id="playPauseBtn" type="button"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-roseGold hover:bg-roseGoldBright text-plumDark font-block text-xs font-extrabold uppercase tracking-wider transition cursor-pointer">
+                <span id="playPauseIcon">&#10074;&#10074;</span>
+                <span id="playPauseText">PAUSE</span>
+            </button>
+
+            <button id="replayVideoBtn" type="button"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-plumRich hover:bg-roseGold/40 text-pearlIvory font-block text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                <span>&#8634; REPLAY</span>
+            </button>
+
+            <button id="soundToggleBtn" type="button"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-plumRich hover:bg-roseGold/40 text-pearlIvory font-block text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                <span id="soundStatusLabel">&#128266; SOUND ON</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: VIDEO SCENE PLAYBACK, AUDIO CHIMES, COUNTDOWN & ACTIONS
+    ====================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. Toast Notification Helper
+        // -----------------------------------------------------------------
+        function notifyUser(msg) {
+            const banner = document.getElementById('toastBanner');
+            banner.textContent = msg;
+            banner.classList.remove('opacity-0');
+            banner.classList.add('opacity-100');
+            setTimeout(() => {
+                banner.classList.remove('opacity-100');
+                banner.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        // -----------------------------------------------------------------
+        // 2. Gentle Ambient Sound Synthesizer (Web Audio API)
+        // -----------------------------------------------------------------
+        let audioCtx = null;
+        let soundEnabled = true;
+        let noteTimer = null;
+        const chimeFreqs = [293.66, 329.63, 440.00, 523.25, 587.33, 659.25];
+        let chimeIdx = 0;
+
+        function playSoftChime() {
+            if (!audioCtx || !soundEnabled) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(chimeFreqs[chimeIdx % chimeFreqs.length], now);
+                chimeIdx++;
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.035, now + 0.35);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 2.9);
+            } catch (err) {
+                console.warn('Chime error:', err);
+            }
+        }
+
+        function ensureAudioStarted() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if (soundEnabled && !noteTimer) {
+                    playSoftChime();
+                    noteTimer = setInterval(playSoftChime, 2600);
+                }
+            } catch (err) {
+                console.warn('Audio unavailable:', err);
+            }
+        }
+
+        function stopAudioLoop() {
+            if (noteTimer) {
+                clearInterval(noteTimer);
+                noteTimer = null;
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 3. Automated Video Scene Presenter Controller
+        // -----------------------------------------------------------------
+        const scenes = Array.from(document.querySelectorAll('.scene-card'));
+        const totalScenes = scenes.length;
+        const sceneDurationMs = 5500; // 5.5 seconds per scene
+        let currentScene = 0;
+        let isPlaying = true;
+        let sceneAdvanceTimer = null;
+
+        function highlightScene(index, shouldScroll) {
+            currentScene = Math.max(0, Math.min(index, totalScenes - 1));
+
+            scenes.forEach((sec, idx) => {
+                sec.classList.remove('scene-active', 'scene-animate');
+                if (idx === currentScene) {
+                    void sec.offsetWidth; // Trigger reflow for replay animation
+                    sec.classList.add('scene-active', 'scene-animate');
+                }
+            });
+
+            const pct = Math.round(((currentScene + 1) / totalScenes) * 100);
+            document.getElementById('videoProgressBar').style.width = pct + '%';
+            document.getElementById('sceneCounterText').textContent = `SCENE ${currentScene + 1} / ${totalScenes}`;
+            document.getElementById('currentSceneLabel').textContent = scenes[currentScene].getAttribute('data-scene-title');
+
+            if (shouldScroll) {
+                scenes[currentScene].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function scheduleNextScene() {
+            clearTimeout(sceneAdvanceTimer);
+            if (!isPlaying) return;
+
+            sceneAdvanceTimer = setTimeout(() => {
+                if (currentScene < totalScenes - 1) {
+                    highlightScene(currentScene + 1, true);
+                    scheduleNextScene();
+                } else {
+                    // Finished all scenes once; pause cleanly so guests can click REPLAY or interact
+                    isPlaying = false;
+                    updatePlayPauseUI();
+                    document.getElementById('playbackStatusBadge').textContent = 'FINISHED • TAP REPLAY';
+                    notifyUser('Presentation finished — tap Replay to watch again');
+                }
+            }, sceneDurationMs);
+        }
+
+        function setPlayingState(play, scrollToCurrent) {
+            isPlaying = play;
+            updatePlayPauseUI();
+            if (isPlaying) {
+                document.getElementById('playbackStatusBadge').textContent = 'AUTO-PLAYING';
+                if (scrollToCurrent) {
+                    highlightScene(currentScene, true);
+                }
+                if (soundEnabled) ensureAudioStarted();
+                scheduleNextScene();
+            } else {
+                clearTimeout(sceneAdvanceTimer);
+                document.getElementById('playbackStatusBadge').textContent = 'PAUSED';
+            }
+        }
+
+        function updatePlayPauseUI() {
+            const iconEl = document.getElementById('playPauseIcon');
+            const textEl = document.getElementById('playPauseText');
+            if (isPlaying) {
+                iconEl.innerHTML = '&#10074;&#10074;';
+                textEl.textContent = 'PAUSE';
+            } else {
+                iconEl.innerHTML = '&#9654;';
+                textEl.textContent = 'PLAY';
+            }
+        }
+
+        // Start button on splash cover
+        document.getElementById('startVideoBtn').addEventListener('click', () => {
+            document.getElementById('videoCover').classList.add('hidden-cover');
+            ensureAudioStarted();
+            highlightScene(0, true);
+            setPlayingState(true, false);
+        });
+
+        // Play / Pause button
+        document.getElementById('playPauseBtn').addEventListener('click', () => {
+            if (!isPlaying) {
+                if (currentScene >= totalScenes - 1) {
+                    highlightScene(0, true);
+                }
+                setPlayingState(true, false);
+                notifyUser('Video presentation playing');
+            } else {
+                setPlayingState(false, false);
+                notifyUser('Video presentation paused');
+            }
+        });
+
+        // Replay button
+        document.getElementById('replayVideoBtn').addEventListener('click', () => {
+            highlightScene(0, true);
+            if (soundEnabled) ensureAudioStarted();
+            setPlayingState(true, false);
+            notifyUser('Replaying invitation from Scene 1');
+        });
+
+        // Sound toggle button
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            const label = document.getElementById('soundStatusLabel');
+            if (soundEnabled) {
+                label.innerHTML = '&#128266; SOUND ON';
+                ensureAudioStarted();
+                notifyUser('Gentle chime sound enabled');
+            } else {
+                label.innerHTML = '&#128263; MUTED';
+                stopAudioLoop();
+                notifyUser('Sound muted');
+            }
+        });
+
+        // Clicking any scene lets user jump to it and continue from there
+        scenes.forEach((sec, idx) => {
+            sec.addEventListener('click', () => {
+                currentScene = idx;
+                highlightScene(idx, false);
+                if (isPlaying) {
+                    scheduleNextScene();
+                }
+            });
+        });
+
+        // -----------------------------------------------------------------
+        // 4. Live Countdown to Monday, 28 Dec 2026, 7:00 PM IST
+        // -----------------------------------------------------------------
+        const eventTimestamp = new Date('2026-12-28T19:00:00+05:30').getTime();
+
+        function refreshCountdown() {
+            const now = Date.now();
+            const diff = eventTimestamp - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdownBoxes').classList.add('hidden');
+                document.getElementById('countdownDoneMsg').classList.remove('hidden');
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('daysVal').textContent = String(d).padStart(2, '0');
+            document.getElementById('hoursVal').textContent = String(h).padStart(2, '0');
+            document.getElementById('minsVal').textContent = String(m).padStart(2, '0');
+            document.getElementById('secsVal').textContent = String(s).padStart(2, '0');
+        }
+
+        refreshCountdown();
+        setInterval(refreshCountdown, 1000);
+
+        // -----------------------------------------------------------------
+        // 5. Calendar (.ics) Download
+        // -----------------------------------------------------------------
+        document.getElementById('downloadCalendarBtn').addEventListener('click', () => {
+            // Dec 28, 2026 19:00 IST = 13:30 UTC; 22:00 IST = 16:30 UTC
+            const icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Dawat-e-Walima//AVEZ & SADAF//EN',
+                'BEGIN:VEVENT',
+                'DTSTART:20261228T133000Z',
+                'DTEND:20261228T163000Z',
+                'SUMMARY:Dawat-e-Walima: AVEZ & SADAF (18 Rajjab 1448 Hijri)',
+                'DESCRIPTION:Groom AVEZ (Son of Wasim Ahmed Shaikh) & Bride SADAF (Daughter of Raees Ahmed Khan). After Namaz-e-Maghrib followed by dinner between 7 PM to 10 PM. No gifts please.',
+                'LOCATION:Najam Baug Trust, Ground and First Floor, 30/32 Samanthbhai Nanji Marg, Mumbai 400009',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'AVEZ-SADAF-Dawat-e-Walima-28-Dec-2026.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            notifyUser('Calendar file (.ics) downloaded!');
+        });
+
+        // -----------------------------------------------------------------
+        // 6. WhatsApp Share & Copy Link
+        // -----------------------------------------------------------------
+        document.getElementById('whatsappShareBtn').addEventListener('click', () => {
+            const linkUrl = window.location.href;
+            const text =
+                'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n\n' +
+                '*DAWAT-E-WALIMA INVITATION*\n' +
+                '*AVEZ* (Son of Wasim Ahmed Shaikh)\n' +
+                '& *SADAF* (Daughter of Raees Ahmed Khan)\n\n' +
+                'Inshallah on *Monday, 28th December 2026* (18 Rajjab 1448 Hijri)\n' +
+                'After Namaz-e-Maghrib followed by dinner (7 PM to 10 PM)\n\n' +
+                '*Venue:* Najam Baug Trust, Ground and First Floor, 30/32 Samanthbhai Nanji Marg, Mumbai 400009\n\n' +
+                'Awaiting to welcome you with best compliments from Shaikhs family, relatives and friends.\n' +
+                '(We request no gifts please)\n\n' +
+                'Open Video Invitation:\n' + linkUrl;
+
+            const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('copyInviteLinkBtn').addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                notifyUser('Invitation link copied!');
+            } catch (e) {
+                notifyUser('Unable to copy link automatically');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // -----------------------------------------------------------------
+        // 7. Subtle Floating Pink-Lavender & Rose-Gold Sparkles Canvas
+        // -----------------------------------------------------------------
+        const canvas = document.getElementById('sparklesCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function sizeSparklesCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initParticles() {
+            particles = [];
+            const total = Math.min(32, Math.floor(window.innerWidth / 32));
+            const palette = [
+                'rgba(183, 110, 121, 0.35)',
+                'rgba(214, 173, 236, 0.45)',
+                'rgba(244, 182, 212, 0.50)'
+            ];
+            for (let i = 0; i < total; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 4.5 + 2.5,
+                    vy: Math.random() * 0.4 + 0.15,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    color: palette[i % palette.length]
+                });
+            }
+        }
+
+        function renderParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                if (p.y > canvas.height + 10) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(renderParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            sizeSparklesCanvas();
+            initParticles();
+        });
+
+        window.onload = function () {
+            sizeSparklesCanvas();
+            initParticles();
+            renderParticles();
+            highlightScene(0, false);
+            scheduleNextScene();
+        };
+    </script>
+</body>
+</html>
